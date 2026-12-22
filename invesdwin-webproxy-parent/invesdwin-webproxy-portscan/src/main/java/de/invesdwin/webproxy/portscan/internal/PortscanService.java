@@ -63,18 +63,16 @@ public class PortscanService implements IPortscanService, ISynListener, IPingLis
         } else {
             sourcePorts = new ArrayList<Integer>(Addresses.getAllPorts());
         }
-        final List<Integer> randomizedPorts = new ArrayList<Integer>();
         final IRandomGenerator randomData = PseudoRandomGenerators.getThreadLocalPseudoRandom();
-        while (sourcePorts.size() > 0) {
-            final int index;
-            if (sourcePorts.size() - 1 > 0) {
-                index = randomData.nextInt(0, sourcePorts.size());
-            } else {
-                index = 0;
+        for (int i = 0; i < sourcePorts.size() - 1; i++) {
+            final int index = randomData.nextInt(i, sourcePorts.size());
+            if (index != i) {
+                final Integer tmp = sourcePorts.get(i);
+                sourcePorts.set(i, sourcePorts.get(index));
+                sourcePorts.set(index, tmp);
             }
-            randomizedPorts.add(sourcePorts.remove(index));
         }
-        return Collections.unmodifiableList(randomizedPorts);
+        return Collections.unmodifiableList(sourcePorts);
     }
 
     /******************* service interface ******************/
