@@ -102,7 +102,8 @@ public class BrokerProxyObjectPool extends ACommonsObjectPool<PooledProxy> imple
                     Threads.throwIfInterrupted();
                     TimeUnit.MILLISECONDS.sleep(100);
                     final List<PooledProxy> copy = new ArrayList<PooledProxy>(proxyCooldown);
-                    for (final PooledProxy proxy : copy) {
+                    for (int elementIndex = 0; elementIndex < copy.size(); elementIndex++) {
+                        final PooledProxy proxy = copy.get(elementIndex);
                         if (proxy.isCooledDown()) {
                             Assertions.assertThat(proxyCooldown.remove(proxy)).isTrue();
                             proxyRotation.add(proxy);
