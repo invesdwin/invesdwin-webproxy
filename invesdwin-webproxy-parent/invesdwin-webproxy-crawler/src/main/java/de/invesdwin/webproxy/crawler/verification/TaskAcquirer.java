@@ -128,12 +128,14 @@ public class TaskAcquirer implements IStartupHook, IShutdownHook {
                 }
                 log.info(info.toString());
             }
-            for (final RawProxy proxyWithoutPort : proxiesWithoutPort) {
+            for (int elementIndex = 0; elementIndex < proxiesWithoutPort.size(); elementIndex++) {
+                final RawProxy proxyWithoutPort = proxiesWithoutPort.get(elementIndex);
                 final PingRequest pingRequest = new PingRequest();
                 pingRequest.setToBePingedHost(proxyWithoutPort.getHost());
                 portscan.ping(pingRequest);
             }
-            for (final RawProxy proxyWithPort : proxiesWithPort) {
+            for (int elementIndex = 0; elementIndex < proxiesWithPort.size(); elementIndex++) {
+                final RawProxy proxyWithPort = proxiesWithPort.get(elementIndex);
                 /*
                  * Here we cannot first give this to the portscanner for verification, because without a response we
                  * wouldn't be able to give back a result to the broker so that a non working proxy can be deleted from
